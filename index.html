@@ -1,63 +1,122 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Histórias do Caramelo 🐻</title>
+  <title>Caramelo 🐻</title>
   <style>
     body {
       font-family: Arial;
-      background: #f2f2f2;
+      background: linear-gradient(to right, #ffcc70, #ff8177);
       text-align: center;
+      margin: 0;
+      transition: 0.3s;
+    }
+
+    .dark {
+      background: #1e1e1e;
+      color: white;
+    }
+
+    header {
+      background: #ff914d;
+      padding: 15px;
+      color: white;
+      font-size: 22px;
+    }
+
+    img {
+      width: 150px;
+      margin-top: 15px;
+      border-radius: 20px;
     }
 
     textarea {
       width: 90%;
-      height: 200px;
+      height: 150px;
       margin: 10px;
+      border-radius: 10px;
+      border: none;
+      padding: 10px;
     }
 
     button {
       padding: 10px;
       margin: 5px;
       border: none;
-      background: orange;
+      background: #ff914d;
       color: white;
       border-radius: 10px;
     }
 
     .box {
       background: white;
-      padding: 10px;
       margin: 10px;
+      padding: 10px;
       border-radius: 10px;
+    }
+
+    .dark .box {
+      background: #333;
+      color: white;
     }
   </style>
 </head>
 
 <body>
 
-<h1>🐻 Histórias do Caramelo</h1>
+<header>🐻 Caramelo Stories</header>
+
+<!-- SUA IMAGEM -->
+<img src="https://i.imgur.com/4AiXzf8.jpeg">
+
+<br>
+<button onclick="modo()">🌙 Modo escuro</button>
+
+<h3>Capítulo <span id="capitulo">1</span></h3>
 
 <textarea id="texto" placeholder="Escreva sua história..."></textarea><br>
 
 <button onclick="guardar()">💾 Guardar</button>
 <button onclick="publicar()">🚀 Publicar</button>
+<button onclick="proximo()">➡️ Próximo</button>
+<button onclick="limpar()">🗑️ Apagar tudo</button>
 
 <h2>📚 Publicadas</h2>
 <div id="historico"></div>
 
 <script>
 let historias = JSON.parse(localStorage.getItem("historias")) || [];
+let cap = parseInt(localStorage.getItem("capitulo")) || 1;
+
+document.getElementById("capitulo").innerText = cap;
+
+function modo() {
+  document.body.classList.toggle("dark");
+}
 
 function guardar() {
-  localStorage.setItem("rascunho", document.getElementById("texto").value);
+  localStorage.setItem("rascunho" + cap, document.getElementById("texto").value);
   alert("Guardado!");
 }
 
 function publicar() {
   let texto = document.getElementById("texto").value;
-  historias.push(texto);
+  historias.push("Capítulo " + cap + ": " + texto);
   localStorage.setItem("historias", JSON.stringify(historias));
   mostrar();
+}
+
+function proximo() {
+  cap++;
+  localStorage.setItem("capitulo", cap);
+  document.getElementById("capitulo").innerText = cap;
+  document.getElementById("texto").value = "";
+}
+
+function limpar() {
+  if(confirm("Tem certeza?")) {
+    localStorage.clear();
+    location.reload();
+  }
 }
 
 function mostrar() {
@@ -68,7 +127,7 @@ function mostrar() {
   });
 }
 
-document.getElementById("texto").value = localStorage.getItem("rascunho") || "";
+document.getElementById("texto").value = localStorage.getItem("rascunho" + cap) || "";
 mostrar();
 </script>
 
