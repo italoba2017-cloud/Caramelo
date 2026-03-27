@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Histórias do Caramelo 🐻</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+    }
+
+    textarea {
+      width: 90%;
+      height: 200px;
+      margin: 10px;
+    }
+
+    button {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      background: orange;
+      color: white;
+      border-radius: 10px;
+    }
+
+    .box {
+      background: white;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🐻 Histórias do Caramelo</h1>
+
+<textarea id="texto" placeholder="Escreva sua história..."></textarea><br>
+
+<button onclick="guardar()">💾 Guardar</button>
+<button onclick="publicar()">🚀 Publicar</button>
+
+<h2>📚 Publicadas</h2>
+<div id="historico"></div>
+
+<script>
+let historias = JSON.parse(localStorage.getItem("historias")) || [];
+
+function guardar() {
+  localStorage.setItem("rascunho", document.getElementById("texto").value);
+  alert("Guardado!");
+}
+
+function publicar() {
+  let texto = document.getElementById("texto").value;
+  historias.push(texto);
+  localStorage.setItem("historias", JSON.stringify(historias));
+  mostrar();
+}
+
+function mostrar() {
+  let div = document.getElementById("historico");
+  div.innerHTML = "";
+  historias.forEach(h => {
+    div.innerHTML += "<div class='box'>" + h + "</div>";
+  });
+}
+
+document.getElementById("texto").value = localStorage.getItem("rascunho") || "";
+mostrar();
+</script>
+
+</body>
+</html>
